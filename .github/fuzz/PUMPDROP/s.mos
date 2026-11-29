@@ -1,0 +1,9 @@
+installPackage(Modelica, "4.1.0+maint.om", exactMatch=true); loadModel(Modelica, {"4.1.0+maint.om"}); getErrorString();
+r := simulate(Modelica.Thermal.FluidHeatFlow.Examples.PumpDropOut); print(getErrorString());
+for t in {0.2, 0.4, 0.5, 0.6, 0.64, 0.7, 0.8, 2.0} loop
+  print("t=" + String(t) + " pump.V_flow=" + String(val(pump.V_flow, t)) + " pipe.T=" + String(val(pipe.T, t)) + " pipe.dT=" + String(val(pipe.dT, t)) + " convection.Q_flow=" + String(val(convection.Q_flow, t)) + " heatCapacitor.T=" + String(val(heatCapacitor.T, t)) + "\n");
+end for;
+r := simulate(Modelica.Thermal.FluidHeatFlow.Examples.PumpDropOut, tolerance = 1e-10, fileNamePrefix = "T"); print(getErrorString());
+print("tolerance 1e-10: pipe.T(0.6)=" + String(val(pipe.T, 0.6, "T_res.mat")) + " pipe.dT(0.64)=" + String(val(pipe.dT, 0.64, "T_res.mat")) + "\n");
+r := simulate(Modelica.Thermal.FluidHeatFlow.Examples.ParallelPumpDropOut); print(getErrorString());
+print("ParallelPumpDropOut dTmixedCoolant(0.64)=" + String(val(dTmixedCoolant, 0.64)) + "\n");
