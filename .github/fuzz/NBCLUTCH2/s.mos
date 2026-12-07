@@ -1,0 +1,12 @@
+echo(false);
+installPackage(Modelica, "4.1.0+maint.om", exactMatch = true); loadModel(Modelica, {"4.1.0"});
+loadFile("B.mo"); loadFile("C.mo"); getErrorString();
+simulate(B, fileNamePrefix = "B_old"); simulate(C, fileNamePrefix = "C_old");
+simulate(Modelica.Mechanics.Rotational.Examples.CoupledClutches, fileNamePrefix = "CC_old");
+setCommandLineOptions("--newBackend");
+simulate(B, fileNamePrefix = "B_new"); simulate(C, fileNamePrefix = "C_new");
+simulate(Modelica.Mechanics.Rotational.Examples.CoupledClutches, fileNamePrefix = "CC_new");
+print("B b(0)                       old " + String(val(b, 0, "B_old_res.mat")) + "  new " + String(val(b, 0, "B_new_res.mat")) + "\n");
+print("C clutch.tau(0.25)           old " + String(val(clutch.tau, 0.25, "C_old_res.mat")) + "  new " + String(val(clutch.tau, 0.25, "C_new_res.mat")) + "\n");
+print("C J1.w(1)                    old " + String(val(J1.w, 1, "C_old_res.mat")) + "  new " + String(val(J1.w, 1, "C_new_res.mat")) + "\n");
+print("CoupledClutches J1.w(1)      old " + String(val(J1.w, 1, "CC_old_res.mat")) + "  new " + String(val(J1.w, 1, "CC_new_res.mat")) + "\n");
