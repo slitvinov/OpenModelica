@@ -14,12 +14,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          sparse-checkout: .github/fuzz/FUZZG2R
+          sparse-checkout: .github/fuzz/FUZZG2S
       - name: repro
-        working-directory: .github/fuzz/FUZZG2R
+        working-directory: .github/fuzz/FUZZG2S
         run: |
           curl -sSfLo om.tgz https://build.openmodelica.org/omc/rust/latest/OpenModelica-CLI-latest-x86_64-linux.tar.gz
           mkdir om && tar -xzf om.tgz -C om
           ./om/bin/omc --version
           cat *.mo s.mos
           ./om/bin/omc s.mos 2>&1 | grep -v '^clang '
+          sudo apt-get install -y -qq valgrind >/dev/null 2>&1 || true
+          ls P3* | head
+          valgrind --error-limit=no ./P3 -lv=LOG_STDOUT 2>&1 | grep -A12 -m3 -E 'Invalid (write|read)' || true
