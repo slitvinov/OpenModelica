@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          sparse-checkout: .github/fuzz/FUZZG2S
+          sparse-checkout: .github/fuzz/FUZZG2T
       - name: repro
-        working-directory: .github/fuzz/FUZZG2S
+        working-directory: .github/fuzz/FUZZG2T
         run: |
           curl -sSfLo om.tgz https://build.openmodelica.org/omc/rust/latest/OpenModelica-CLI-latest-x86_64-linux.tar.gz
           mkdir om && tar -xzf om.tgz -C om
@@ -24,5 +24,4 @@ jobs:
           cat *.mo s.mos
           ./om/bin/omc s.mos 2>&1 | grep -v '^clang '
           sudo apt-get install -y -qq valgrind >/dev/null 2>&1 || true
-          ls P3* | head
-          valgrind --error-limit=no ./P3 -lv=LOG_STDOUT 2>&1 | grep -A12 -m3 -E 'Invalid (write|read)' || true
+          for m in P3 M; do echo "== valgrind $m"; grep -h -E '_event_(floor|mod_real|integer)\(' $m*.c | sed 's/^ *//' | sort -u; grep -h -E 'nMathEvents *=' $m*.c | sed 's/^ *//'; valgrind ./$m 2>&1 | grep -E 'Invalid (write|read)|ERROR SUMMARY|bytes after a block' | sort | uniq -c; done
