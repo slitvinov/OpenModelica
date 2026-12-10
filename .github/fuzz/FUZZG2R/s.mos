@@ -1,0 +1,11 @@
+echo(false);
+loadFile("P3.mo"); r := simulate(P3, stopTime = 1); print("== P3 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("V1.mo"); r := simulate(V1, stopTime = 1); print("== V1 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("V2.mo"); r := simulate(V2, stopTime = 1); print("== V2 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("V3.mo"); r := simulate(V3, stopTime = 1); print("== V3 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("V4.mo"); r := simulate(V4, stopTime = 1); print("== V4 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("V5.mo"); r := simulate(V5, stopTime = 1); print("== V5 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("V6.mo"); r := simulate(V6, stopTime = 1); print("== V6 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("V7.mo"); r := simulate(V7, stopTime = 1); print("== V7 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("V8.mo"); r := simulate(V8, stopTime = 1); print("== V8 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("V9.mo"); r := simulate(V9, stopTime = 1); print("== V9 " + r.resultFile + "\n" + r.messages + "\n");
