@@ -1,0 +1,7 @@
+echo(false);
+loadFile("E.mo"); loadFile("A.mo"); getErrorString();
+simulate(E, fileNamePrefix = "E_old"); simulate(A, fileNamePrefix = "A_old");
+setCommandLineOptions("--newBackend");
+simulate(E, fileNamePrefix = "E_new"); simulate(A, fileNamePrefix = "A_new"); print(getErrorString());
+print("E n(0.5)    old " + String(val(n, 0.5, "E_old_res.mat")) + "  new " + String(val(n, 0.5, "E_new_res.mat")) + "\n");
+print("A n(0.5)    old " + String(val(n, 0.5, "A_old_res.mat")) + "  new " + String(val(n, 0.5, "A_new_res.mat")) + "\n");
