@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          sparse-checkout: .github/fuzz/FUZZG2
+          sparse-checkout: .github/fuzz/FUZZG2R
       - name: repro
-        working-directory: .github/fuzz/FUZZG2
+        working-directory: .github/fuzz/FUZZG2R
         run: |
           curl -sSfLo om.tgz https://build.openmodelica.org/omc/rust/latest/OpenModelica-CLI-latest-x86_64-linux.tar.gz
           mkdir om && tar -xzf om.tgz -C om
