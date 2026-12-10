@@ -1,0 +1,4 @@
+echo(false);
+loadFile("P3.mo"); loadFile("M.mo"); getErrorString();
+r := simulate(P3, stopTime = 1); print("== P3 " + r.resultFile + "\n" + r.messages + "\n");
+r := simulate(M, stopTime = 1); print("== M " + r.resultFile + "\n" + r.messages + "\n");
