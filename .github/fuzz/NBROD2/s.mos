@@ -1,0 +1,10 @@
+echo(false);
+installPackage(Modelica, "4.1.0+maint.om", exactMatch = true); loadModel(Modelica, {"4.1.0"});
+loadFile("R.mo"); loadFile("B.mo"); getErrorString();
+simulate(R, fileNamePrefix = "R_old"); simulate(B, fileNamePrefix = "B_old");
+setCommandLineOptions("--newBackend");
+simulate(R, fileNamePrefix = "R_new"); simulate(B, fileNamePrefix = "B_new");
+print("R rev.a(0)        old " + String(val(rev.a, 0, "R_old_res.mat")) + "  new " + String(val(rev.a, 0, "R_new_res.mat")) + "\n");
+print("R rev.phi(0.5)    old " + String(val(rev.phi, 0.5, "R_old_res.mat")) + "  new " + String(val(rev.phi, 0.5, "R_new_res.mat")) + "\n");
+print("B rev.a(0)        old " + String(val(rev.a, 0, "B_old_res.mat")) + "  new " + String(val(rev.a, 0, "B_new_res.mat")) + "\n");
+print("B rev.phi(0.5)    old " + String(val(rev.phi, 0.5, "B_old_res.mat")) + "  new " + String(val(rev.phi, 0.5, "B_new_res.mat")) + "\n");
