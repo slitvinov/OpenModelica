@@ -1,0 +1,9 @@
+echo(false);
+loadFile("P3.mo"); r := simulate(P3, stopTime = 1); print("== P3 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("W1.mo"); r := simulate(W1, stopTime = 1); print("== W1 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("W2.mo"); r := simulate(W2, stopTime = 1); print("== W2 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("W3.mo"); r := simulate(W3, stopTime = 1); print("== W3 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("W4.mo"); r := simulate(W4, stopTime = 1); print("== W4 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("W5.mo"); r := simulate(W5, stopTime = 1); print("== W5 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("W6.mo"); r := simulate(W6, stopTime = 1); print("== W6 " + r.resultFile + "\n" + r.messages + "\n");
+loadFile("W7.mo"); r := simulate(W7, stopTime = 1); print("== W7 " + r.resultFile + "\n" + r.messages + "\n");
